@@ -1,0 +1,26 @@
+apiVersion: deployer/v1
+kind: Project
+project:
+  name: Dummy Manifest
+environments:
+  - name: production
+    kind: stable
+  - name: staging
+    kind: stable
+services:
+  - name: manifest-site
+    provider:
+      id: github
+      config:
+        sourceUrl: https://github.com/N0SAFE/deployer-dummy-manifest
+        branch: main
+    builder:
+      id: manual
+      config:
+        dockerfilePath: Dockerfile
+    port: 80
+    health:
+      path: /
+    env:
+      SERVICE_NAME: manifest-site
+      BUILTIN_URL: ${deployer.PUBLIC_URL}
